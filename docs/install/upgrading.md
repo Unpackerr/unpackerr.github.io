@@ -10,6 +10,26 @@ still work, but values owned by env are locked in the UI, so most people should
 move those settings into the config file.
 
 If you are on 0.16.x or earlier today, read this page before you pull `latest`.
+Already on v1.0.x? Read [Changes in v1.1.0](#changes-in-v110).
+
+## Changes in v1.1.0
+
+- `UN_DELETE_DELAY` and a top-level `delete_delay` are no longer read. Set
+  `delete_delay` on each Starr instance. Empty or `0s` is still 5 minutes.
+  `-1s` (**Deletes Disabled** in the web UI) keeps the extracted files.
+  See [Delete delay](configuration#delete-delay).
+- Syncthing waits for the whole download, including subfolders and later
+  volumes. **Syncthing stall** defaults to 30 minutes.
+  See [Syncthing](configuration#syncthing).
+- A command hook can **Gate the queue**. Exit 0 queues the download. Exit 75
+  waits for the next poll. See [Command hook gate](configuration#command-hook-gate).
+- `.img` follows `extract_isos`. UDF volume labels and timestamps are read from
+  the disc. Long zero runs are stored as holes. An incomplete RAR or 7z set is
+  a missing volume, not a ratio-cap failure.
+  See [Disc images](configuration#disc-images).
+- The extractor is [xtractr 0.10.0](https://github.com/golift/xtractr/releases/tag/v0.10.0)
+  (v1.0.1 shipped [0.8.0](https://github.com/golift/xtractr/releases/tag/v0.8.0)).
+  UDF support is golift.io/udf 0.2.1 (v1.0.1 shipped 0.1.0).
 
 ## What changed
 
@@ -42,7 +62,7 @@ If you are on 0.16.x or earlier today, read this page before you pull `latest`.
   set to normal (`2000`). See
   [Lidarr cue sheets](configuration#lidarr-cue-sheets).
 
-The extractor is [xtractr 0.8.0](https://github.com/golift/xtractr/releases/tag/v0.8.0)
+v1.0.1 shipped [xtractr 0.8.0](https://github.com/golift/xtractr/releases/tag/v0.8.0)
 (0.16.1 shipped 0.6.0). Starr's default uncompressed ratio cap is **7.5:1**
 (it was 5:1), and a nested archive's own bytes no longer count toward that cap.
 Electron `.asar` archives extract. Folder watch picked up a few v1 changes

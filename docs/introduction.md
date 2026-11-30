@@ -61,13 +61,14 @@ of these types:
 - gzip / bzip2 / xz / zstd: `gz`, `gzip`, `bz2`, `xz`, `zst`, `zstd`
 - Other compressors: `lz4`, `lz`, `lzip`, `lzma`, `lzma2`, `z`, `br`, `brotli`,
   `s2`, `snappy`, `sz`, `zlib`, `zz`
-- Packages and images: `iso`, `cpio`, `cpio.gz`, `cpgz`, `ar`, `deb`, `rpm`
+- Packages and images: `iso`, `img`, `cpio`, `cpio.gz`, `cpgz`, `ar`, `deb`, `rpm`
 - Cue sheets: `cue`, `cue.txt`. Lidarr's `split_flac` splits FLAC and APE
   images into tracks. See [Lidarr cue sheets](/docs/install/configuration#lidarr-cue-sheets).
-- Multi-file archives are supported with RAR and 7-Zip.
+- Multi-file archives are supported with RAR and 7-Zip. An incomplete set is a
+  missing volume. Unpackerr retries it when the rest of the files arrive.
 - Password protected archives are supported with RAR and 7-Zip.
-- Archives are detected by the file extension. ISO is disabled by default
-  (`extract_isos`).
+- Archives are detected by the file extension. `.iso` and `.img` stay packed
+  unless `extract_isos` is on. See [Disc images](/docs/install/configuration#disc-images).
 
 ## Starr Logic
 
@@ -78,8 +79,13 @@ When Unpackerr finds an item in a Starr app, the download location is checked fo
 archive file. If an extractable archive exists, and the Starr app has `status=Completed`
 from your download client, Unpackerr will extract the file. Files are extracted to a
 temporary folder, and then moved back into the download location for
-_Completed Download Handling_ to import them. When the item falls out of the Starr app
-queue, the extracted files are deleted.
+_Completed Download Handling_ to import them. Extracted files are deleted after
+`delete_delay` (5 minutes when the instance does not set one). `-1s` keeps them.
+See [Delete delay](/docs/install/configuration#delete-delay).
+
+If the download is still arriving over Syncthing, turn that on for the instance.
+Unpackerr waits for the copy, including files in subfolders, until
+[Syncthing stall](/docs/install/configuration#syncthing) passes.
 
 ## Attribution
 
