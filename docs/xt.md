@@ -117,9 +117,10 @@ file extension:
 - gzip / bzip2 / xz / zstd: `gz`, `gzip`, `bz2`, `xz`, `zst`, `zstd`
 - Other compressors: `lz4`, `lz`, `lzip`, `lzma`, `lzma2`, `z`, `br`, `brotli`,
   `s2`, `snappy`, `sz`, `zlib`, `zz`
-- Packages and images: `iso`, `cpio`, `cpio.gz`, `cpgz`, `ar`, `deb`, `rpm`
+- Packages and images: `iso`, `img`, `cpio`, `cpio.gz`, `cpgz`, `ar`, `deb`, `rpm`
 - Cue sheets (FLAC splits): `cue`, `cue.txt`
 
 Multi-file and password-protected archives work with RAR and 7-Zip.
 ISO extraction is always available in `xt`; Unpackerr's `extract_isos` setting does
-not apply here. `xt -v` prints the extension list from the binary you have.
+not apply here. A `.img` is a disc image when the file has an ISO 9660 or UDF
+signature. `xt -v` prints the extension list from the binary you have.

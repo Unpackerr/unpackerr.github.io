@@ -156,6 +156,65 @@ A lone `.ape` file that has no cue sheet is left for Lidarr to import as-is.
 Environment variables use the instance key: `UN_LIDARR_<key>_SPLIT_FLAC`,
 `UN_LIDARR_<key>_APE_FORMAT`, and `UN_LIDARR_<key>_APE_COMPRESSION`.
 
+### Delete delay
+
+- Changed in v1.1.0 (November 2026).
+
+v1.1.0 no longer reads a top-level `delete_delay` or
+`UN_DELETE_DELAY`. Set the delay on each Starr instance. An empty value or `0s`
+is 5 minutes.
+
+`delete_delay = "-1s"` keeps the extracted files. The web UI calls this
+**Deletes Disabled**. Delete originals stays off. Unpackerr skips the Imported
+step and the file-delete webhook. When the app stops listing the download, the
+item is marked deleted and leaves the queue. A negative delay also replaces a
+longer delay already saved on that download, including after a restart.
+
+Environment variables use the instance key, for example
+`UN_SONARR_uhd_DELETE_DELAY=-1s`. Radarr, Lidarr, and Readarr use the same suffix.
+
+### Syncthing
+
+- Changed in v1.1.0 (November 2026).
+
+Turn **Syncthing** on when Starr marks a download complete while Syncthing is
+still copying it. Unpackerr then waits for the whole download. A Syncthing temp
+file at any depth holds the item, and the bytes on disk must reach the size
+Starr reports.
+
+**Syncthing stall** is how long the download may sit unchanged before Unpackerr
+extracts the files already on disk. The default is 30 minutes, and `0s` means
+30 minutes. An incomplete RAR or 7z set keeps waiting. Archives that show up
+after the first extract are unpacked too. Cleanup removes the extracted files,
+not the whole folder.
+
+`UN_SONARR_uhd_SYNCTHING=true` and `UN_SONARR_uhd_SYNCTHING_STALL=30m` set this
+on one Sonarr instance. Radarr, Lidarr, and Readarr use the same suffix.
+
+### Disc images
+
+- Changed in v1.1.0 (November 2026).
+
+`extract_isos` is per watched folder and off by default. Off, `.iso` and `.img`
+stay packed. On, Unpackerr extracts ISO 9660 and UDF. A folder search treats a
+`.img` as a disc only when the file has an ISO 9660 or UDF signature.
+
+UDF volume labels still read when the stored length runs past the field, and
+file times use the time zone recorded on the disc. Long runs of zeros in an
+extracted file are written as holes, so a disc image uses less disk space.
+
+`UN_FOLDER_<key>_EXTRACT_ISOS=true` turns it on for one watch path.
+
+### Command hook gate
+
+- Added in v1.1.0 (November 2026).
+
+**Gate the queue** (`gate = true`) is not an event hook. Unpackerr runs that
+command before queueing a Starr download and waits up to the hook timeout.
+Exit 0 queues the download. Exit 75 leaves it waiting until the next poll.
+Any other exit, or a timeout, does not hold the download. The first line the
+command prints is logged when it holds the download or fails.
+
 {/* The Global content is generated from here: https://github.com/Unpackerr/unpackerr/tree/main/init/config */}
 <Global />
 
