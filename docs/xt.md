@@ -91,6 +91,10 @@ extension is missing).
 
 If `include_suffix` is set, `exclude_suffix` is ignored.
 
+Files and folders get the permissions stored in the archive, less your umask.
+Set `file_mode` or `dir_mode` to ignore those and use your own. If you set only
+one, the other is `644` for files or `755` for folders.
+
 Example TOML:
 
 ```toml
@@ -101,8 +105,8 @@ exclude_suffix = ['.iso', '.gz']
 include_suffix = ['.zip', '.rar', '.r00']
 max_depth = 0
 min_depth = 1
-file_mode = 644
-dir_mode  = 755
+# file_mode = 644
+# dir_mode  = 755
 squash_root = false
 recurse = false
 verbose   = false
